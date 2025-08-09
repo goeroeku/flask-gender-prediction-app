@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prediktor Kelamin Bayi</title>
+    <link rel="icon" type="image/x-icon" href="/static/images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Prediktor Jenis Kelamin Bayi</h1>
+        <p>Masukkan data berdasarkan mitos kehamilan untuk melihat prediksi.</p>
+      </header>
+
+      <main>
+        <form id="prediction-form" class="card">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="usia_ibu">Usia Ibu (Tahun)</label>
+              <input
+                type="number"
+                id="usia_ibu"
+                name="Usia Ibu (Tahun)"
+                value="28"
+                min="18"
+                max="50"
+              />
+            </div>
+            <div class="form-group">
+              <label for="djj">Detak Jantung Janin (DJJ/bpm)</label>
+              <input
+                type="number"
+                id="djj"
+                name="DJJ (bpm)"
+                value="140"
+                min="100"
+                max="180"
+              />
+            </div>
+            <div class="form-group">
+              <label for="mual">Mual Pagi Hari</label>
+              <select id="mual" name="Mual Pagi Hari">
+                <option>Ringan</option>
+                <option>Parah</option>
+                <option>Tidak</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ngidam">Kecenderungan Ngidam</label>
+              <select id="ngidam" name="Ngidam">
+                <option>Asin/Asam</option>
+                <option>Manis</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="perut">Bentuk Perut</label>
+              <select id="perut" name="Bentuk Perut">
+                <option>Lonjong & Rendah</option>
+                <option>Bulat & Tinggi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sakit_kepala">Sering Sakit Kepala?</label>
+              <select id="sakit_kepala" name="Sakit Kepala">
+                <option>Ya</option>
+                <option>Tidak</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" id="predict-btn">
+            <span class="btn-text">Prediksi</span>
+            <span class="spinner"></span>
+          </button>
+        </form>
+
+        <div id="result-card" class="card result-hidden">
+          <h2>Hasil Prediksi</h2>
+          <div id="result-content"></div>
+        </div>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
